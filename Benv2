@@ -1,0 +1,86 @@
+-- ben_v2_roblox_gui.lua
+-- Script đơn giản tạo GUI có chức năng đóng/mở và các ô nhập liệu
+
+-- 1. Định nghĩa các biến cần thiết
+local Player = game.Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- 2. Khởi tạo ScreenGui (Khung chứa tất cả)
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "BenV2_ScreenGui"
+ScreenGui.Parent = PlayerGui
+
+-- 3. Khởi tạo Nút Đóng/Mở (Toggle Button)
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "Toggle_Button"
+ToggleButton.Size = UDim2.new(0, 100, 0, 40) -- Kích thước (100x40 pixel)
+ToggleButton.Position = UDim2.new(0.05, 0, 0.2, 0) -- Vị trí ở góc màn hình
+ToggleButton.Text = "Open Ben V2"
+ToggleButton.Font = Enum.Font.SourceSansBold
+ToggleButton.TextSize = 18
+ToggleButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.Parent = ScreenGui
+
+-- 4. Khởi tạo Khung GUI Chính (Main Frame)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "Main_Frame"
+MainFrame.Size = UDim2.new(0.3, 0, 0.5, 0) -- Kích thước (30% chiều rộng, 50% chiều cao màn hình)
+MainFrame.Position = UDim2.new(0.35, 0, 0.25, 0) -- Vị trí giữa màn hình
+MainFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+MainFrame.BorderSizePixel = 1
+MainFrame.Active = true -- Cho phép kéo
+MainFrame.Draggable = true -- Cho phép kéo
+MainFrame.Visible = false -- Ban đầu ẩn đi
+MainFrame.Parent = ScreenGui
+
+-- 5. Tạo Tiêu đề cho Khung
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Name = "Title_Label"
+TitleLabel.Size = UDim2.new(1, 0, 0.1, 0)
+TitleLabel.Position = UDim2.new(0, 0, 0, 0)
+TitleLabel.Text = "Ben V2 Utility Menu"
+TitleLabel.Font = Enum.Font.SourceSansBold
+TitleLabel.TextSize = 24
+TitleLabel.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleLabel.Parent = MainFrame
+
+-- 6. Tạo Ô Nhập ID Avatar
+local AvatarIDBox = Instance.new("TextBox")
+AvatarIDBox.Name = "Avatar_ID_Input"
+AvatarIDBox.Size = UDim2.new(0.8, 0, 0.1, 0)
+AvatarIDBox.Position = UDim2.new(0.1, 0, 0.2, 0)
+AvatarIDBox.PlaceholderText = "Enter Avatar ID here..."
+AvatarIDBox.Text = ""
+AvatarIDBox.Font = Enum.Font.SourceSans
+AvatarIDBox.TextSize = 16
+AvatarIDBox.Parent = MainFrame
+
+-- 7. Tạo Ô Nhập Link YouTube
+local YouTubeLinkBox = Instance.new("TextBox")
+YouTubeLinkBox.Name = "YouTube_Link_Input"
+YouTubeLinkBox.Size = UDim2.new(0.8, 0, 0.1, 0)
+YouTubeLinkBox.Position = UDim2.new(0.1, 0, 0.35, 0)
+YouTubeLinkBox.PlaceholderText = "Enter YouTube Link here..."
+YouTubeLinkBox.Text = ""
+YouTubeLinkBox.Font = Enum.Font.SourceSans
+YouTubeLinkBox.TextSize = 16
+YouTubeLinkBox.Parent = MainFrame
+
+-- 8. Logic Đóng/Mở (Toggle Function)
+local function toggleGui()
+    MainFrame.Visible = not MainFrame.Visible -- Đảo ngược trạng thái hiển thị
+    if MainFrame.Visible then
+        ToggleButton.Text = "Close Ben V2"
+    else
+        ToggleButton.Text = "Open Ben V2"
+    end
+end
+
+-- 9. Kết nối hàm đóng/mở với nút
+ToggleButton.MouseButton1Click:Connect(toggleGui)
+
+print("Ben V2 GUI script loaded successfully!")
+
+ 
